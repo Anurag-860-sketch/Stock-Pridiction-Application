@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Prediction Application</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1> Stock Prediction Application</h1>
+        
+        <div class="examples">
+            <h3>How to use:</h3>
+            <p>
+                <strong>US Stocks:</strong> AAPL (Apple), GOOGL (Google), MSFT (Microsoft), TSLA (Tesla), AMZN (Amazon)<br>
+                <strong>Indian Stocks:</strong> RELIANCE.NS (Reliance), TCS.NS (TCS), INFY.NS (Infosys), HDFCBANK.NS (HDFC Bank)<br>
+                <strong>Note:</strong> For Indian NSE stocks, add .NS suffix (e.g., TATAMOTORS.NS)
+            </p>
+        </div>
+        
+        <div class="error" id="error"></div>
+        
+        <div class="search-section">
+            <input type="text" id="stockSymbol" placeholder="Enter stock symbol (e.g., AAPL, RELIANCE.NS)" />
+            <select id="period">
+                <option value="1mo">1 Month</option>
+                <option value="3mo">3 Months</option>
+                <option value="6mo">6 Months</option>
+                <option value="1y" selected>1 Year</option>
+                <option value="2y">2 Years</option>
+                <option value="5y">5 Years</option>
+            </select>
+            <button onclick="fetchStock()">Get Stock Data</button>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Loading stock data...</p>
+        </div>
+        
+        <div class="stock-info" id="stockInfo">
+            <h2 id="companyName"></h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Current Price</h3>
+                    <p id="currentPrice">-</p>
+                </div>
+                <div class="info-card">
+                    <h3>Change</h3>
+                    <p id="change">-</p>
+                </div>
+                <div class="info-card">
+                    <h3>52W High</h3>
+                    <p id="high52w">-</p>
+                </div>
+                <div class="info-card">
+                    <h3>52W Low</h3>
+                    <p id="low52w">-</p>
+                </div>
+                <div class="info-card">
+                    <h3>Volume</h3>
+                    <p id="volume">-</p>
+                </div>
+                <div class="info-card">
+                    <h3>Market Cap</h3>
+                    <p id="marketCap">-</p>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="stockChart"></canvas>
+            </div>
+            
+            <div class="prediction-section" id="predictionSection">
+                <h2>Price Prediction</h2>
+                <div class="prediction-controls">
+                    <label>Predict for next:</label>
+                    <input type="number" id="predictionDays" value="30" min="1" max="365">
+                    <label>days</label>
+                    <button onclick="predictStock()">Generate Prediction</button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="predictionChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
